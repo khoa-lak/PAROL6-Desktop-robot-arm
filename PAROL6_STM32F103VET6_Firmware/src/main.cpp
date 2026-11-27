@@ -195,11 +195,16 @@ void homeAllAxes() {
       }
     }
 
-    // Back off slightly until sensor clears
+    // Back off until sensor clears, then slowly re-touch Home so LED stays RED at Home
     if (digitalRead(LIMIT_PINS[i]) == limitActiveState) {
       steppers[i]->setSpeed(-400.0f * dirSign);
       unsigned long t1 = millis();
       while (digitalRead(LIMIT_PINS[i]) == limitActiveState && (millis() - t1 < 3000UL)) {
+        steppers[i]->runSpeed();
+      }
+      steppers[i]->setSpeed(200.0f * dirSign);
+      unsigned long t2 = millis();
+      while (digitalRead(LIMIT_PINS[i]) != limitActiveState && (millis() - t2 < 3000UL)) {
         steppers[i]->runSpeed();
       }
     }
