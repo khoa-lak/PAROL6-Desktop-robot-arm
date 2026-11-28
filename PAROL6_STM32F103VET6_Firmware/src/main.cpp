@@ -3,8 +3,6 @@
  * Compatible with PAROL6 Studio USB Serial Protocol ($MJ, G0, G28, M17/M18, M114, M112)
  */
 #include <Arduino.h>
-#include <AccelStepper.h>
-#include <MultiStepper.h>
 #include "iodefs.h"
 
 #ifdef USBCON
@@ -14,6 +12,7 @@
 #define NUM_AXES 6
 #define NUM_EN_GROUPS 3
 #define SERIAL_BAUD 115200
+#define STEP_TIMER_HZ 25000UL
 
 bool hseClockOk = false;
 
@@ -69,14 +68,21 @@ const uint8_t DIR_PINS[NUM_AXES]         = {DIR1,  DIR2,  DIR3,  DIR4,  DIR5,  D
 const uint8_t EN_GROUP_PINS[NUM_EN_GROUPS] = {EN_PAIR_1_2, EN_PAIR_3_4, EN_PAIR_5_6};
 const uint8_t LIMIT_PINS[NUM_AXES]       = {LIMIT1, LIMIT2, LIMIT3, LIMIT4, LIMIT5, LIMIT6};
 
-AccelStepper* steppers[NUM_AXES] = {nullptr};
+HardwareTimer *stepTimer = nullptr;
 
-MultiStepper multiStepper;
+volatile bool axisActive[NUM_AXES] = {false, false, false, false, false, false};
+volatile int8_t axisDirSign[NUM_AXES] = {1, 1, 1, 1, 1, 1};
+volatile uint32_t axisStepAccum[NUM_AXES] = {0, 0, 0, 0, 0, 0};
+volatile uint32_t axisPhaseInc[NUM_AXES] = {0, 0, 0, 0, 0, 0};
+volatile int32_t axisStepsRemaining[NUM_AXES] = {0, 0, 0, 0, 0, 0};
+volatile long axisCurrentSteps[NUM_AXES] = {0, 0, 0, 0, 0, 0};
+volatile uint8_t axisStopOnLimit[NUM_AXES] = {0, 0, 0, 0, 0, 0}; // 0=none, 1=stop when triggered, 2=stop when cleared
 
 float stepsPerDeg[NUM_AXES] = {
   STEPS_PER_DEG[0], STEPS_PER_DEG[1], STEPS_PER_DEG[2],
   STEPS_PER_DEG[3], STEPS_PER_DEG[4], STEPS_PER_DEG[5]
 };
+float axisMaxSpeed[NUM_AXES] = {2000.0f, 2000.0f, 2000.0f, 2000.0f, 2000.0f, 2000.0f};
 bool dirInvert[NUM_AXES] = {
   DIR_INVERT[0], DIR_INVERT[1], DIR_INVERT[2],
   DIR_INVERT[3], DIR_INVERT[4], DIR_INVERT[5]
@@ -108,37 +114,97 @@ void setMotorsEnabled(bool en) {
   }
 }
 
+void stopAllAxesTimer() {
+  noInterrupts();
+  for (int i = 0; i < NUM_AXES; i++) {
+    axisActive[i] = false;
+    axisStepsRemaining[i] = 0;
+    axisStopOnLimit[i] = 0;
+  }
+  interrupts();
+}
+
 void emergencyStop() {
   estopActive = true;
-  for (int i = 0; i < NUM_AXES; i++) {
-    if (steppers[i]) {
-      steppers[i]->stop();
-      steppers[i]->setCurrentPosition(steppers[i]->currentPosition());
-    }
-  }
+  stopAllAxesTimer();
   setMotorsEnabled(false);
   Serial.println("ERR:ESTOP_TRIGGERED");
 }
 
+uint32_t speedToPhaseInc(float stepsPerSec) {
+  float clamped = constrain(stepsPerSec, 0.0f, (float)(STEP_TIMER_HZ - 1000UL));
+  return (uint32_t)((clamped * 4294967296.0) / (double)STEP_TIMER_HZ);
+}
+
+void startAxisMotion(int axis, int8_t dirSign, float speedStepsPerSec, int32_t stepsCount, uint8_t limitMode) {
+  bool pinHigh = (dirSign > 0) ^ dirInvert[axis];
+  digitalWrite(DIR_PINS[axis], pinHigh ? HIGH : LOW);
+  uint32_t inc = speedToPhaseInc(speedStepsPerSec);
+
+  noInterrupts();
+  axisDirSign[axis] = (dirSign >= 0) ? 1 : -1;
+  axisPhaseInc[axis] = inc;
+  axisStepsRemaining[axis] = stepsCount;
+  axisStopOnLimit[axis] = limitMode;
+  axisStepAccum[axis] = 0;
+  axisActive[axis] = (inc > 0 && stepsCount != 0);
+  interrupts();
+}
+
+void onStepTimer() {
+  if (estopActive || !motorsEnabled) return;
+
+  uint8_t stepMask = 0;
+  for (int i = 0; i < NUM_AXES; i++) {
+    if (!axisActive[i]) continue;
+
+    uint8_t mode = axisStopOnLimit[i];
+    if (mode == 1 && isLimitTriggered(i)) {
+      axisActive[i] = false;
+      continue;
+    }
+    if (mode == 2 && !isLimitTriggered(i)) {
+      axisActive[i] = false;
+      continue;
+    }
+    if (axisStepsRemaining[i] == 0) {
+      axisActive[i] = false;
+      continue;
+    }
+
+    uint32_t prev = axisStepAccum[i];
+    uint32_t next = prev + axisPhaseInc[i];
+    axisStepAccum[i] = next;
+    if (next < prev) {
+      digitalWrite(STEP_PINS[i], HIGH);
+      stepMask |= (1U << i);
+      axisCurrentSteps[i] += axisDirSign[i];
+      if (axisStepsRemaining[i] > 0) {
+        axisStepsRemaining[i]--;
+        if (axisStepsRemaining[i] == 0) {
+          axisActive[i] = false;
+        }
+      }
+    }
+  }
+
+  if (stepMask) {
+    delayMicroseconds(4);
+    for (int i = 0; i < NUM_AXES; i++) {
+      if (stepMask & (1U << i)) {
+        digitalWrite(STEP_PINS[i], LOW);
+      }
+    }
+  }
+}
+
 long degToSteps(int axis, float deg) {
   float clamped = constrain(deg, JOINT_MIN_DEG[axis], JOINT_MAX_DEG[axis]);
-  float sign = dirInvert[axis] ? -1.0f : 1.0f;
-  return lroundf(clamped * stepsPerDeg[axis] * sign);
+  return lroundf(clamped * stepsPerDeg[axis]);
 }
 
 float stepsToDeg(int axis, long steps) {
-  float sign = dirInvert[axis] ? -1.0f : 1.0f;
-  return (float)steps / (stepsPerDeg[axis] * sign);
-}
-
-void applySpeedLimit(float speedFeed) {
-  float scaled = constrain(speedFeed * 4.0f, 200.0f, maxStepsLimit);
-  for (int i = 0; i < NUM_AXES; i++) {
-    if (steppers[i]) {
-      steppers[i]->setMaxSpeed(scaled);
-      steppers[i]->setAcceleration(motorAccel);
-    }
-  }
+  return (float)steps / stepsPerDeg[axis];
 }
 
 void moveAllJointsDeg(const float targetDeg[NUM_AXES], float speedFeed) {
@@ -149,73 +215,185 @@ void moveAllJointsDeg(const float targetDeg[NUM_AXES], float speedFeed) {
   if (!motorsEnabled) {
     setMotorsEnabled(true);
   }
-  applySpeedLimit(speedFeed);
 
-  long targetSteps[NUM_AXES];
+  float fScale = constrain(speedFeed, 5.0f, 300.0f) / 100.0f;
+  float hardCap = min(maxStepsLimit, (float)(STEP_TIMER_HZ - 1000UL));
+  long deltaSteps[NUM_AXES];
+  float durationSec = 0.0f;
+  bool anyMove = false;
+
+  noInterrupts();
   for (int i = 0; i < NUM_AXES; i++) {
-    targetSteps[i] = degToSteps(i, targetDeg[i]);
-    currentDeg[i] = stepsToDeg(i, targetSteps[i]);
+    long target = degToSteps(i, targetDeg[i]);
+    deltaSteps[i] = target - axisCurrentSteps[i];
+    long ad = labs(deltaSteps[i]);
+    if (ad > 0) {
+      anyMove = true;
+      float effSpeed = constrain(axisMaxSpeed[i] * fScale, 50.0f, hardCap);
+      float t = (float)ad / effSpeed;
+      if (t > durationSec) durationSec = t;
+    }
+    currentDeg[i] = stepsToDeg(i, target);
+  }
+  interrupts();
+
+  if (!anyMove || durationSec <= 0.0f) {
+    Serial.println("OK");
+    return;
   }
 
-  multiStepper.moveTo(targetSteps);
-  // Blocking coordinated run so all 6 joints arrive synchronously
-  while (multiStepper.run()) {
-    // Allow immediate E-Stop via serial while moving
-    while (Serial.available()) {
-      char c = (char)Serial.read();
-      if (c == '!' || c == 0x18) {
-        emergencyStop();
-        return;
-      }
+  for (int i = 0; i < NUM_AXES; i++) {
+    long ad = labs(deltaSteps[i]);
+    if (ad == 0) {
+      noInterrupts();
+      axisActive[i] = false;
+      axisStepsRemaining[i] = 0;
+      interrupts();
+    } else {
+      float axisSpeed = (float)ad / durationSec;
+      int8_t dirSign = (deltaSteps[i] > 0) ? 1 : -1;
+      startAxisMotion(i, dirSign, axisSpeed, (int32_t)ad, 0);
     }
   }
   Serial.println("OK");
 }
 
-void homeAllAxes() {
+unsigned long lastBlinkMs = 0;
+bool ledState = false;
+
+void updateStatusLed() {
+  unsigned long now = millis();
+  unsigned long blinkPeriod = hseClockOk ? 300UL : 80UL;
+  if (now - lastBlinkMs >= blinkPeriod) {
+    lastBlinkMs = now;
+    ledState = !ledState;
+    digitalWrite(PC13, ledState ? HIGH : LOW);
+  }
+}
+
+enum HomeState {
+  HOME_IDLE = 0,
+  HOME_SEEK,
+  HOME_BACKOFF,
+  HOME_CLEAR,
+  HOME_TOUCH
+};
+
+// Homing order: J1, J2, J3, J4, J6, J5 (J6 must home before J5 so J5 has its switch contact point)
+const int HOME_ORDER[NUM_AXES] = {0, 1, 2, 3, 5, 4};
+
+HomeState homeState = HOME_IDLE;
+int homeStepIdx = 0;
+unsigned long homePhaseStartMs = 0;
+float homeSpeedPct = 30.0f;
+float homeFeedScale = 1.0f;
+float homeSpeedSteps = 300.0f;
+float homeBackoffSteps = 150.0f;
+float homeTouchSteps = 75.0f;
+float homeBackoffDeg = 2.0f;
+unsigned long homeBackoffTimeoutMs = 4000UL;
+
+void beginHomeStep(int stepIdx) {
+  if (stepIdx >= NUM_AXES) {
+    homeState = HOME_IDLE;
+    Serial.println("OK:HOMED");
+    return;
+  }
+  homeStepIdx = stepIdx;
+  int axis = HOME_ORDER[homeStepIdx];
+  float hardCap = min(maxStepsLimit, (float)(STEP_TIMER_HZ - 1000UL));
+  float hScale = constrain(homeSpeedPct, 5.0f, 100.0f) / 100.0f;
+  homeSpeedSteps = constrain(axisMaxSpeed[axis] * homeFeedScale * hScale, 50.0f, hardCap);
+  homeBackoffSteps = constrain(homeSpeedSteps * 0.50f, 50.0f, homeSpeedSteps);
+  homeTouchSteps = constrain(homeSpeedSteps * 0.25f, 40.0f, homeSpeedSteps);
+
+  homeState = HOME_SEEK;
+  homePhaseStartMs = millis();
+  Serial.print("INFO:HOMING_J");
+  Serial.println(axis + 1);
+  if (!isLimitTriggered(axis)) {
+    startAxisMotion(axis, -1, homeSpeedSteps, -1, 1);
+  }
+}
+
+void startHoming(float speedFeed = 100.0f) {
   if (estopActive) {
     Serial.println("ERR:ESTOP_ACTIVE_SEND_M999");
     return;
   }
+  stopAllAxesTimer();
   setMotorsEnabled(true);
   Serial.println("INFO:HOMING_START");
 
-  for (int i = 0; i < NUM_AXES; i++) {
-    steppers[i]->setMaxSpeed(1200.0f);
-    steppers[i]->setAcceleration(1500.0f);
-    long dirSign = dirInvert[i] ? 1L : -1L;
+  homeFeedScale = constrain(speedFeed, 5.0f, 300.0f) / 100.0f;
+  beginHomeStep(0);
+}
 
-    // Move toward limit sensor until triggered (safety timeout 15s per axis)
-    unsigned long t0 = millis();
-    steppers[i]->setSpeed(800.0f * dirSign);
-    while (!isLimitTriggered(i)) {
-      steppers[i]->runSpeed();
-      if (millis() - t0 > 15000UL) {
-        Serial.print("WARN:HOME_TIMEOUT_J");
-        Serial.println(i + 1);
-        break;
-      }
-    }
-
-    // Back off until sensor clears, then slowly re-touch Home so LED stays RED at Home
-    if (isLimitTriggered(i)) {
-      steppers[i]->setSpeed(-400.0f * dirSign);
-      unsigned long t1 = millis();
-      while (isLimitTriggered(i) && (millis() - t1 < 3000UL)) {
-        steppers[i]->runSpeed();
-      }
-      steppers[i]->setSpeed(200.0f * dirSign);
-      unsigned long t2 = millis();
-      while (!isLimitTriggered(i) && (millis() - t2 < 3000UL)) {
-        steppers[i]->runSpeed();
-      }
-    }
-
-    steppers[i]->setCurrentPosition(0);
-    currentDeg[i] = 0.0f;
+void updateHoming() {
+  if (homeState == HOME_IDLE) return;
+  if (estopActive || !motorsEnabled) {
+    homeState = HOME_IDLE;
+    return;
   }
 
-  Serial.println("OK:HOMED");
+  int axis = HOME_ORDER[homeStepIdx];
+  unsigned long elapsed = millis() - homePhaseStartMs;
+
+  if (homeState == HOME_SEEK) {
+    if (isLimitTriggered(axis) || elapsed > 25000UL) {
+      if (!isLimitTriggered(axis)) {
+        noInterrupts();
+        axisActive[axis] = false;
+        interrupts();
+        Serial.print("WARN:HOME_TIMEOUT_J");
+        Serial.println(axis + 1);
+      }
+      if (isLimitTriggered(axis)) {
+        homeState = HOME_BACKOFF;
+        homePhaseStartMs = millis();
+        startAxisMotion(axis, 1, homeBackoffSteps, -1, 2);
+      } else {
+        noInterrupts();
+        axisCurrentSteps[axis] = 0;
+        interrupts();
+        currentDeg[axis] = 0.0f;
+        beginHomeStep(homeStepIdx + 1);
+      }
+    }
+  } else if (homeState == HOME_BACKOFF) {
+    if (!isLimitTriggered(axis) || elapsed > homeBackoffTimeoutMs) {
+      long clearSteps = (homeBackoffDeg > 0.05f) ? lroundf(homeBackoffDeg * stepsPerDeg[axis]) : 0;
+      if (clearSteps > 0) {
+        homeState = HOME_CLEAR;
+        homePhaseStartMs = millis();
+        startAxisMotion(axis, 1, homeBackoffSteps, (int32_t)clearSteps, 0);
+      } else {
+        homeState = HOME_TOUCH;
+        homePhaseStartMs = millis();
+        startAxisMotion(axis, -1, homeTouchSteps, -1, 1);
+      }
+    }
+  } else if (homeState == HOME_CLEAR) {
+    noInterrupts();
+    bool done = !axisActive[axis];
+    interrupts();
+    if (done || elapsed > homeBackoffTimeoutMs) {
+      homeState = HOME_TOUCH;
+      homePhaseStartMs = millis();
+      startAxisMotion(axis, -1, homeTouchSteps, -1, 1);
+    }
+  } else if (homeState == HOME_TOUCH) {
+    if (isLimitTriggered(axis) || elapsed > max(homeBackoffTimeoutMs, 6000UL)) {
+      noInterrupts();
+      axisActive[axis] = false;
+      axisCurrentSteps[axis] = 0;
+      interrupts();
+      currentDeg[axis] = 0.0f;
+      Serial.print("OK:HOME_J");
+      Serial.println(axis + 1);
+      beginHomeStep(homeStepIdx + 1);
+    }
+  }
 }
 
 bool isLimitTriggered(int axis) {
@@ -226,10 +404,13 @@ bool isLimitTriggered(int axis) {
 void reportStatus() {
   Serial.print("POS:");
   for (int i = 0; i < NUM_AXES; i++) {
+    noInterrupts();
+    long st = axisCurrentSteps[i];
+    interrupts();
     Serial.print(" J");
     Serial.print(i + 1);
     Serial.print("=");
-    Serial.print(stepsToDeg(i, steppers[i]->currentPosition()), 2);
+    Serial.print(stepsToDeg(i, st), 2);
   }
   Serial.print(" | SENS:");
   for (int i = 0; i < NUM_AXES; i++) {
@@ -239,6 +420,8 @@ void reportStatus() {
     Serial.print("=");
     Serial.print(triggered);
   }
+  Serial.print(" | EN=");
+  Serial.print(motorsEnabled ? 1 : 0);
   Serial.println();
 }
 
@@ -290,7 +473,6 @@ void handleLine(String line) {
       int comma = line.indexOf(',', startIdx);
       int v = (comma < 0) ? line.substring(startIdx).toInt() : line.substring(startIdx, comma).toInt();
       dirInvert[k] = (v != 0);
-      if (steppers[k]) steppers[k]->setPinsInverted(dirInvert[k], false, false);
       if (comma < 0) break;
       startIdx = comma + 1;
     }
@@ -328,6 +510,33 @@ void handleLine(String line) {
       if (mx >= 100.0f) maxStepsLimit = mx;
     }
     Serial.println("OK:CFG_ACCEL");
+    return;
+  }
+  if (line.startsWith("$CFG,HOME,")) {
+    int c1 = line.indexOf(',', 10);
+    if (c1 > 0) {
+      homeBackoffDeg = constrain(line.substring(10, c1).toFloat(), 0.0f, 45.0f);
+      int c2 = line.indexOf(',', c1 + 1);
+      if (c2 > 0) {
+        homeBackoffTimeoutMs = (unsigned long)constrain(line.substring(c1 + 1, c2).toInt(), 500, 20000);
+        homeSpeedPct = constrain(line.substring(c2 + 1).toFloat(), 5.0f, 100.0f);
+      } else {
+        homeBackoffTimeoutMs = (unsigned long)constrain(line.substring(c1 + 1).toInt(), 500, 20000);
+      }
+    }
+    Serial.println("OK:CFG_HOME");
+    return;
+  }
+  if (line.startsWith("$CFG,SPEED,")) {
+    int startIdx = 11;
+    for (int k = 0; k < NUM_AXES; k++) {
+      int comma = line.indexOf(',', startIdx);
+      float v = (comma < 0) ? line.substring(startIdx).toFloat() : line.substring(startIdx, comma).toFloat();
+      if (v >= 50.0f && v <= 25000.0f) axisMaxSpeed[k] = v;
+      if (comma < 0) break;
+      startIdx = comma + 1;
+    }
+    Serial.println("OK:CFG_SPEED");
     return;
   }
 
@@ -375,7 +584,8 @@ void handleLine(String line) {
 
   // 4. Homing / Status / Motor Enable / E-Stop
   if (line.startsWith("G28")) {
-    homeAllAxes();
+    float f = parseKeyFloat(line, "F", 1000.0f);
+    startHoming(f);
   } else if (line == "M114" || line == "STATUS" || line == "S") {
     reportStatus();
   } else if (line == "M17") {
@@ -406,15 +616,18 @@ void initMotorAndLimitPins() {
 
   for (int i = 0; i < NUM_AXES; i++) {
     pinMode(LIMIT_PINS[i], LIMIT_INPUT_MODE);
-    steppers[i] = new AccelStepper(AccelStepper::DRIVER, STEP_PINS[i], DIR_PINS[i]);
-    steppers[i]->setPinsInverted(dirInvert[i], false, false);
-    steppers[i]->setMaxSpeed(maxStepsLimit);
-    steppers[i]->setAcceleration(motorAccel);
-    steppers[i]->setMinPulseWidth(5); // 5 us pulse width safe for TB6600/A4988/TMC2209
-    multiStepper.addStepper(*steppers[i]);
+    pinMode(STEP_PINS[i], OUTPUT);
+    digitalWrite(STEP_PINS[i], LOW);
+    pinMode(DIR_PINS[i], OUTPUT);
+    digitalWrite(DIR_PINS[i], dirInvert[i] ? HIGH : LOW);
   }
 
-  setMotorsEnabled(true);
+  setMotorsEnabled(false);
+
+  stepTimer = new HardwareTimer(TIM2);
+  stepTimer->setOverflow(STEP_TIMER_HZ, HERTZ_FORMAT);
+  stepTimer->attachInterrupt(onStepTimer);
+  stepTimer->resume();
 }
 
 void setup() {
@@ -437,18 +650,9 @@ void setup() {
   Serial.println("PAROL6 STM32F103VET6 READY");
 }
 
-unsigned long lastBlinkMs = 0;
-bool ledState = false;
-
 void loop() {
-  unsigned long now = millis();
-
-  unsigned long blinkPeriod = hseClockOk ? 300UL : 80UL;
-  if (now - lastBlinkMs >= blinkPeriod) {
-    lastBlinkMs = now;
-    ledState = !ledState;
-    digitalWrite(PC13, ledState ? HIGH : LOW);
-  }
+  updateStatusLed();
+  updateHoming();
 
   while (Serial.available()) {
     char c = (char)Serial.read();
