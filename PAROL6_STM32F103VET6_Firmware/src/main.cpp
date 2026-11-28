@@ -279,8 +279,8 @@ enum HomeState {
   HOME_TOUCH
 };
 
-// Homing order: J1, J2, J3, J4, J6, J5 (J6 must home before J5 so J5 has its switch contact point)
-const int HOME_ORDER[NUM_AXES] = {0, 1, 2, 3, 5, 4};
+// Default homing order: J3, J2, J6, J5, J4, J1 (lift arm before rotating base J1, J6 before J5)
+int homeOrder[NUM_AXES] = {2, 1, 5, 4, 3, 0};
 
 HomeState homeState = HOME_IDLE;
 int homeStepIdx = 0;
@@ -300,7 +300,7 @@ void beginHomeStep(int stepIdx) {
     return;
   }
   homeStepIdx = stepIdx;
-  int axis = HOME_ORDER[homeStepIdx];
+  int axis = homeOrder[homeStepIdx];
   float hardCap = min(maxStepsLimit, (float)(STEP_TIMER_HZ - 1000UL));
   float hScale = constrain(homeSpeedPct, 5.0f, 100.0f) / 100.0f;
   homeSpeedSteps = constrain(axisMaxSpeed[axis] * homeFeedScale * hScale, 50.0f, hardCap);
@@ -336,7 +336,7 @@ void updateHoming() {
     return;
   }
 
-  int axis = HOME_ORDER[homeStepIdx];
+  int axis = homeOrder[homeStepIdx];
   unsigned long elapsed = millis() - homePhaseStartMs;
 
   if (homeState == HOME_SEEK) {
@@ -537,6 +537,27 @@ void handleLine(String line) {
       startIdx = comma + 1;
     }
     Serial.println("OK:CFG_SPEED");
+    return;
+  }
+  if (line.startsWith("$CFG,HORDER,")) {
+    int startIdx = 12;
+    bool used[NUM_AXES] = {false, false, false, false, false, false};
+    int parsed[NUM_AXES];
+    int count = 0;
+    for (int k = 0; k < NUM_AXES; k++) {
+      int comma = line.indexOf(',', startIdx);
+      int ax = (comma < 0) ? line.substring(startIdx).toInt() : line.substring(startIdx, comma).toInt();
+      if (ax >= 1 && ax <= NUM_AXES && !used[ax - 1]) {
+        used[ax - 1] = true;
+        parsed[count++] = ax - 1;
+      }
+      if (comma < 0) break;
+      startIdx = comma + 1;
+    }
+    if (count == NUM_AXES) {
+      for (int k = 0; k < NUM_AXES; k++) homeOrder[k] = parsed[k];
+    }
+    Serial.println("OK:CFG_HORDER");
     return;
   }
 
