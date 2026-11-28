@@ -83,6 +83,8 @@ bool dirInvert[NUM_AXES] = {
 };
 uint8_t enActiveLevel = EN_ACTIVE_LEVEL;
 uint8_t limitActiveState = LIMIT_ACTIVE_STATE;
+bool limitInvert[NUM_AXES] = {false, false, false, false, false, false};
+bool isLimitTriggered(int axis);
 float maxStepsLimit = 4000.0f;
 float motorAccel = 2500.0f;
 
@@ -186,7 +188,7 @@ void homeAllAxes() {
     // Move toward limit sensor until triggered (safety timeout 15s per axis)
     unsigned long t0 = millis();
     steppers[i]->setSpeed(800.0f * dirSign);
-    while (digitalRead(LIMIT_PINS[i]) != limitActiveState) {
+    while (!isLimitTriggered(i)) {
       steppers[i]->runSpeed();
       if (millis() - t0 > 15000UL) {
         Serial.print("WARN:HOME_TIMEOUT_J");
@@ -196,15 +198,15 @@ void homeAllAxes() {
     }
 
     // Back off until sensor clears, then slowly re-touch Home so LED stays RED at Home
-    if (digitalRead(LIMIT_PINS[i]) == limitActiveState) {
+    if (isLimitTriggered(i)) {
       steppers[i]->setSpeed(-400.0f * dirSign);
       unsigned long t1 = millis();
-      while (digitalRead(LIMIT_PINS[i]) == limitActiveState && (millis() - t1 < 3000UL)) {
+      while (isLimitTriggered(i) && (millis() - t1 < 3000UL)) {
         steppers[i]->runSpeed();
       }
       steppers[i]->setSpeed(200.0f * dirSign);
       unsigned long t2 = millis();
-      while (digitalRead(LIMIT_PINS[i]) != limitActiveState && (millis() - t2 < 3000UL)) {
+      while (!isLimitTriggered(i) && (millis() - t2 < 3000UL)) {
         steppers[i]->runSpeed();
       }
     }
@@ -214,6 +216,11 @@ void homeAllAxes() {
   }
 
   Serial.println("OK:HOMED");
+}
+
+bool isLimitTriggered(int axis) {
+  bool triggered = (digitalRead(LIMIT_PINS[axis]) == limitActiveState);
+  return limitInvert[axis] ? !triggered : triggered;
 }
 
 void reportStatus() {
@@ -226,7 +233,7 @@ void reportStatus() {
   }
   Serial.print(" | SENS:");
   for (int i = 0; i < NUM_AXES; i++) {
-    int triggered = (digitalRead(LIMIT_PINS[i]) == limitActiveState) ? 1 : 0;
+    int triggered = isLimitTriggered(i) ? 1 : 0;
     Serial.print(" S");
     Serial.print(i + 1);
     Serial.print("=");
@@ -288,6 +295,18 @@ void handleLine(String line) {
       startIdx = comma + 1;
     }
     Serial.println("OK:CFG_DIR");
+    return;
+  }
+  if (line.startsWith("$CFG,LIMINV,")) {
+    int startIdx = 12;
+    for (int k = 0; k < NUM_AXES; k++) {
+      int comma = line.indexOf(',', startIdx);
+      int v = (comma < 0) ? line.substring(startIdx).toInt() : line.substring(startIdx, comma).toInt();
+      limitInvert[k] = (v != 0);
+      if (comma < 0) break;
+      startIdx = comma + 1;
+    }
+    Serial.println("OK:CFG_LIMINV");
     return;
   }
   if (line.startsWith("$CFG,LEVEL,")) {
