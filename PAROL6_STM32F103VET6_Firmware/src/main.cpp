@@ -293,6 +293,12 @@ float homeTouchSteps = 75.0f;
 float homeBackoffDeg = 2.0f;
 unsigned long homeBackoffTimeoutMs = 4000UL;
 
+int8_t getHomeDirSign(int axis) {
+  // J1, J3, J5 move '-' in Control '+' mode (range [-max..0]), so their Homing return direction is '+'
+  if (axis == 0 || axis == 2 || axis == 4) return 1;
+  return -1;
+}
+
 void beginHomeStep(int stepIdx) {
   if (stepIdx >= NUM_AXES) {
     homeState = HOME_IDLE;
@@ -312,7 +318,7 @@ void beginHomeStep(int stepIdx) {
   Serial.print("INFO:HOMING_J");
   Serial.println(axis + 1);
   if (!isLimitTriggered(axis)) {
-    startAxisMotion(axis, -1, homeSpeedSteps, -1, 1);
+    startAxisMotion(axis, getHomeDirSign(axis), homeSpeedSteps, -1, 1);
   }
 }
 
@@ -351,7 +357,7 @@ void updateHoming() {
       if (isLimitTriggered(axis)) {
         homeState = HOME_BACKOFF;
         homePhaseStartMs = millis();
-        startAxisMotion(axis, 1, homeBackoffSteps, -1, 2);
+        startAxisMotion(axis, -getHomeDirSign(axis), homeBackoffSteps, -1, 2);
       } else {
         noInterrupts();
         axisCurrentSteps[axis] = 0;
@@ -366,11 +372,11 @@ void updateHoming() {
       if (clearSteps > 0) {
         homeState = HOME_CLEAR;
         homePhaseStartMs = millis();
-        startAxisMotion(axis, 1, homeBackoffSteps, (int32_t)clearSteps, 0);
+        startAxisMotion(axis, -getHomeDirSign(axis), homeBackoffSteps, (int32_t)clearSteps, 0);
       } else {
         homeState = HOME_TOUCH;
         homePhaseStartMs = millis();
-        startAxisMotion(axis, -1, homeTouchSteps, -1, 1);
+        startAxisMotion(axis, getHomeDirSign(axis), homeTouchSteps, -1, 1);
       }
     }
   } else if (homeState == HOME_CLEAR) {
@@ -380,7 +386,7 @@ void updateHoming() {
     if (done || elapsed > homeBackoffTimeoutMs) {
       homeState = HOME_TOUCH;
       homePhaseStartMs = millis();
-      startAxisMotion(axis, -1, homeTouchSteps, -1, 1);
+      startAxisMotion(axis, getHomeDirSign(axis), homeTouchSteps, -1, 1);
     }
   } else if (homeState == HOME_TOUCH) {
     if (isLimitTriggered(axis) || elapsed > max(homeBackoffTimeoutMs, 6000UL)) {

@@ -4099,7 +4099,7 @@ Linker script and memory map
                 0x08000000                g_pfnVectors
                 0x080001e4                        . = ALIGN (0x4)
 
-.text           0x080001e8     0xc1fc
+.text           0x080001e8     0xc234
                 0x080001e8                        . = ALIGN (0x4)
  *(.text)
  .text          0x080001e8      0x378 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp\libgcc.a(_arm_addsubdf3.o)
@@ -5150,800 +5150,803 @@ Linker script and memory map
  .text._Z15updateStatusLedv
                 0x080074a8       0x44 .pio/build/genericSTM32F103VE/src/main.cpp.o
                 0x080074a8                updateStatusLed()
+ .text._Z14getHomeDirSigni
+                0x080074ec       0x1c .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x080074ec                getHomeDirSign(int)
  .text._Z16isLimitTriggeredi
-                0x080074ec       0x34 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x080074ec                isLimitTriggered(int)
+                0x08007508       0x34 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08007508                isLimitTriggered(int)
  .text._Z11onStepTimerv
-                0x08007520      0x11c .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x08007520                onStepTimer()
+                0x0800753c      0x11c .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800753c                onStepTimer()
  .text._Z13beginHomeStepi
-                0x0800763c      0x178 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x0800763c                beginHomeStep(int)
+                0x08007658      0x17c .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08007658                beginHomeStep(int)
  .text._Z11startHomingf
-                0x080077b4       0x78 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x080077b4                startHoming(float)
+                0x080077d4       0x78 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x080077d4                startHoming(float)
  .text._Z12updateHomingv
-                0x0800782c      0x1c8 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x0800782c                updateHoming()
+                0x0800784c      0x1e0 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800784c                updateHoming()
  .text._Z12reportStatusv
-                0x080079f4       0xe4 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x080079f4                reportStatus()
+                0x08007a2c       0xe4 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08007a2c                reportStatus()
  .text._Z13parseKeyFloatRK6StringPKcf
-                0x08007ad8       0x88 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x08007ad8                parseKeyFloat(String const&, char const*, float)
+                0x08007b10       0x88 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08007b10                parseKeyFloat(String const&, char const*, float)
  .text._Z10handleLine6String.part.0
-                0x08007b60      0xa1c .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08007b98      0xa1c .pio/build/genericSTM32F103VE/src/main.cpp.o
  .text._Z10handleLine6String
-                0x0800857c       0x40 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x0800857c                handleLine(String)
+                0x080085b4       0x40 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x080085b4                handleLine(String)
  .text._Z21initMotorAndLimitPinsv
-                0x080085bc       0xf4 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x080085bc                initMotorAndLimitPins()
- .text.setup    0x080086b0       0x74 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x080086b0                setup
+                0x080085f4       0xf4 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x080085f4                initMotorAndLimitPins()
+ .text.setup    0x080086e8       0x74 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x080086e8                setup
  .text.startup._GLOBAL__sub_I_hseClockOk
-                0x08008724       0x10 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800875c       0x10 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .text.exit._GLOBAL__sub_D_hseClockOk
-                0x08008734        0xc .pio/build/genericSTM32F103VE/src/main.cpp.o
- .text.loop     0x08008740       0x68 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x08008740                loop
+                0x0800876c        0xc .pio/build/genericSTM32F103VE/src/main.cpp.o
+ .text.loop     0x08008778       0x68 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x08008778                loop
  .text._ZN5Print5writeEPKc
-                0x080087a8       0x20 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087a8                Print::write(char const*)
+                0x080087e0       0x20 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x080087e0                Print::write(char const*)
  .text._ZN5Print5printERK6String
-                0x080087c8        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087c8                Print::print(String const&)
+                0x08008800        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008800                Print::print(String const&)
  .text._ZN5Print5printEPKc
-                0x080087d2        0x8 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087d2                Print::print(char const*)
+                0x0800880a        0x8 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x0800880a                Print::print(char const*)
  .text._ZN5Print5printEc
-                0x080087da        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087da                Print::print(char)
+                0x08008812        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008812                Print::print(char)
  .text._ZN5Print7printlnEv
-                0x080087e0       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087e0                Print::println()
+                0x08008818       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008818                Print::println()
  .text._ZN5Print7printlnEPK19__FlashStringHelper
-                0x080087f0       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080087f0                Print::println(__FlashStringHelper const*)
+                0x08008828       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008828                Print::println(__FlashStringHelper const*)
  .text._ZN5Print7printlnERK6String
-                0x08008804       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x08008804                Print::println(String const&)
+                0x0800883c       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x0800883c                Print::println(String const&)
  .text._ZN5Print7printlnEPKc
-                0x08008818        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x08008818                Print::println(char const*)
- .text._write   0x0800881c       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x0800881c                _write
+                0x08008850        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008850                Print::println(char const*)
+ .text._write   0x08008854       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008854                _write
  .text._ZN5Print11printNumberEmh
-                0x0800883e       0x3a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x0800883e                Print::printNumber(unsigned long, unsigned char)
+                0x08008876       0x3a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008876                Print::printNumber(unsigned long, unsigned char)
  .text._ZN5Print5printEli
-                0x08008878       0x44 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x08008878                Print::print(long, int)
+                0x080088b0       0x44 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x080088b0                Print::print(long, int)
  .text._ZN5Print5printEii
-                0x080088bc        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080088bc                Print::print(int, int)
+                0x080088f4        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x080088f4                Print::print(int, int)
  .text._ZN5Print7printlnEii
-                0x080088c0       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080088c0                Print::println(int, int)
+                0x080088f8       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x080088f8                Print::println(int, int)
  .text._ZN5Print10printFloatIfEEjT_h
-                0x080088d4      0x120 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080088d4                unsigned int Print::printFloat<float>(float, unsigned char)
+                0x0800890c      0x120 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x0800890c                unsigned int Print::printFloat<float>(float, unsigned char)
  .text._ZN5Print5printEfi
-                0x080089f4        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
-                0x080089f4                Print::print(float, int)
+                0x08008a2c        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x08008a2c                Print::print(float, int)
  .text._ZN6StringD2Ev
-                0x080089fe        0xe .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x080089fe                String::~String()
-                0x080089fe                String::~String()
+                0x08008a36        0xe .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008a36                String::~String()
+                0x08008a36                String::~String()
  .text._ZN6String10invalidateEv
-                0x08008a0c       0x16 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008a0c                String::invalidate()
+                0x08008a44       0x16 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008a44                String::invalidate()
  .text._ZN6String12changeBufferEj
-                0x08008a22       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008a22                String::changeBuffer(unsigned int)
+                0x08008a5a       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008a5a                String::changeBuffer(unsigned int)
  .text._ZN6String7reserveEj
-                0x08008a3a       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008a3a                String::reserve(unsigned int)
+                0x08008a72       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008a72                String::reserve(unsigned int)
  .text._ZN6String4copyEPKcj
-                0x08008a5c       0x26 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008a5c                String::copy(char const*, unsigned int)
+                0x08008a94       0x26 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008a94                String::copy(char const*, unsigned int)
  .text._ZN6StringC2EPKc
-                0x08008a82       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008a82                String::String(char const*)
-                0x08008a82                String::String(char const*)
+                0x08008aba       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008aba                String::String(char const*)
+                0x08008aba                String::String(char const*)
  .text._ZN6String4moveERS_
-                0x08008aa6       0x3c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008aa6                String::move(String&)
+                0x08008ade       0x3c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008ade                String::move(String&)
  .text._ZN6StringaSERKS_
-                0x08008ae2       0x1e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008ae2                String::operator=(String const&)
+                0x08008b1a       0x1e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008b1a                String::operator=(String const&)
  .text._ZN6StringC2ERKS_
-                0x08008b00       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b00                String::String(String const&)
-                0x08008b00                String::String(String const&)
+                0x08008b38       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008b38                String::String(String const&)
+                0x08008b38                String::String(String const&)
  .text._ZN6StringaSEOS_
-                0x08008b14       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b14                String::operator=(String&&)
+                0x08008b4c       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008b4c                String::operator=(String&&)
  .text._ZN6StringaSEPKc
-                0x08008b24       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b24                String::operator=(char const*)
+                0x08008b5c       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008b5c                String::operator=(char const*)
  .text._ZN6StringC2Eih
-                0x08008b46       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b46                String::String(int, unsigned char)
-                0x08008b46                String::String(int, unsigned char)
+                0x08008b7e       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008b7e                String::String(int, unsigned char)
+                0x08008b7e                String::String(int, unsigned char)
  .text._ZN6String6concatEPKcj
-                0x08008b6a       0x2e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b6a                String::concat(char const*, unsigned int)
+                0x08008ba2       0x2e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008ba2                String::concat(char const*, unsigned int)
  .text._ZN6String6concatEc
-                0x08008b98       0x1a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008b98                String::concat(char)
+                0x08008bd0       0x1a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008bd0                String::concat(char)
  .text._ZplRK15StringSumHelperRK6String
-                0x08008bb2       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008bb2                operator+(StringSumHelper const&, String const&)
+                0x08008bea       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008bea                operator+(StringSumHelper const&, String const&)
  .text._ZplRK15StringSumHelperPKc
-                0x08008bca       0x28 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008bca                operator+(StringSumHelper const&, char const*)
+                0x08008c02       0x28 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c02                operator+(StringSumHelper const&, char const*)
  .text._ZNK6String6equalsEPKc
-                0x08008bf2       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008bf2                String::equals(char const*) const
+                0x08008c2a       0x24 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c2a                String::equals(char const*) const
  .text._ZNK6String10startsWithERKS_j
-                0x08008c16       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c16                String::startsWith(String const&, unsigned int) const
+                0x08008c4e       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c4e                String::startsWith(String const&, unsigned int) const
  .text._ZNK6String10startsWithERKS_
-                0x08008c42       0x12 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c42                String::startsWith(String const&) const
+                0x08008c7a       0x12 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c7a                String::startsWith(String const&) const
  .text._ZNK6StringixEj
-                0x08008c54       0x12 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c54                String::operator[](unsigned int) const
+                0x08008c8c       0x12 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c8c                String::operator[](unsigned int) const
  .text._ZNK6String6charAtEj
-                0x08008c66        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c66                String::charAt(unsigned int) const
+                0x08008c9e        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008c9e                String::charAt(unsigned int) const
  .text._ZNK6String7indexOfEcj
-                0x08008c6a       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c6a                String::indexOf(char, unsigned int) const
+                0x08008ca2       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008ca2                String::indexOf(char, unsigned int) const
  .text._ZNK6String7indexOfEc
-                0x08008c86        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c86                String::indexOf(char) const
+                0x08008cbe        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008cbe                String::indexOf(char) const
  .text._ZNK6String7indexOfERKS_j
-                0x08008c8c       0x1e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008c8c                String::indexOf(String const&, unsigned int) const
+                0x08008cc4       0x1e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008cc4                String::indexOf(String const&, unsigned int) const
  .text._ZNK6String7indexOfERKS_
-                0x08008caa        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008caa                String::indexOf(String const&) const
+                0x08008ce2        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008ce2                String::indexOf(String const&) const
  .text._ZNK6String9substringEjj
-                0x08008cb0       0x50 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008cb0                String::substring(unsigned int, unsigned int) const
+                0x08008ce8       0x50 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008ce8                String::substring(unsigned int, unsigned int) const
  .text._ZN6String4trimEv
-                0x08008d00       0x50 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008d00                String::trim()
+                0x08008d38       0x50 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008d38                String::trim()
  .text._ZNK6String5toIntEv
-                0x08008d50        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008d50                String::toInt() const
+                0x08008d88        0xa .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008d88                String::toInt() const
  .text._ZNK6String8toDoubleEv
-                0x08008d5a        0xe .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008d5a                String::toDouble() const
+                0x08008d92        0xe .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008d92                String::toDouble() const
  .text._ZNK6String7toFloatEv
-                0x08008d68        0xc .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
-                0x08008d68                String::toFloat() const
- .text.ltoa     0x08008d74       0x80 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(itoa.c.o)
-                0x08008d74                ltoa
- .text.itoa     0x08008df4        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(itoa.c.o)
-                0x08008df4                itoa
+                0x08008da0        0xc .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+                0x08008da0                String::toFloat() const
+ .text.ltoa     0x08008dac       0x80 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(itoa.c.o)
+                0x08008dac                ltoa
+ .text.itoa     0x08008e2c        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(itoa.c.o)
+                0x08008e2c                itoa
  .text.startup._Z7premainv
-                0x08008df8       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
-                0x08008df8                premain()
+                0x08008e30       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
+                0x08008e30                premain()
  .text.startup.main
-                0x08008e08       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
-                0x08008e08                main
+                0x08008e40       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
+                0x08008e40                main
  .text.Reset_Handler
-                0x08008e1c       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(startup_stm32yyxx.S.o)
-                0x08008e1c                Reset_Handler
+                0x08008e54       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(startup_stm32yyxx.S.o)
+                0x08008e54                Reset_Handler
  .text.Default_Handler
-                0x08008e64        0x2 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(startup_stm32yyxx.S.o)
-                0x08008e64                RTC_Alarm_IRQHandler
-                0x08008e64                TIM8_TRG_COM_IRQHandler
-                0x08008e64                DebugMon_Handler
-                0x08008e64                HardFault_Handler
-                0x08008e64                PVD_IRQHandler
-                0x08008e64                SDIO_IRQHandler
-                0x08008e64                PendSV_Handler
-                0x08008e64                NMI_Handler
-                0x08008e64                I2C2_EV_IRQHandler
-                0x08008e64                UsageFault_Handler
-                0x08008e64                ADC1_2_IRQHandler
-                0x08008e64                SPI1_IRQHandler
-                0x08008e64                TAMPER_IRQHandler
-                0x08008e64                DMA2_Channel2_IRQHandler
-                0x08008e64                DMA1_Channel4_IRQHandler
-                0x08008e64                RTC_IRQHandler
-                0x08008e64                DMA1_Channel7_IRQHandler
-                0x08008e64                CAN1_RX1_IRQHandler
-                0x08008e64                ADC3_IRQHandler
-                0x08008e64                DMA2_Channel1_IRQHandler
-                0x08008e64                I2C1_EV_IRQHandler
-                0x08008e64                DMA1_Channel6_IRQHandler
-                0x08008e64                RCC_IRQHandler
-                0x08008e64                TIM1_TRG_COM_IRQHandler
-                0x08008e64                DMA1_Channel1_IRQHandler
-                0x08008e64                Default_Handler
-                0x08008e64                SPI2_IRQHandler
-                0x08008e64                MemManage_Handler
-                0x08008e64                SVC_Handler
-                0x08008e64                DMA1_Channel5_IRQHandler
-                0x08008e64                DMA1_Channel3_IRQHandler
-                0x08008e64                FSMC_IRQHandler
-                0x08008e64                WWDG_IRQHandler
-                0x08008e64                TIM1_BRK_IRQHandler
-                0x08008e64                DMA2_Channel4_5_IRQHandler
-                0x08008e64                I2C2_ER_IRQHandler
-                0x08008e64                DMA1_Channel2_IRQHandler
-                0x08008e64                TIM8_BRK_IRQHandler
-                0x08008e64                CAN1_SCE_IRQHandler
-                0x08008e64                FLASH_IRQHandler
-                0x08008e64                BusFault_Handler
-                0x08008e64                SPI3_IRQHandler
-                0x08008e64                I2C1_ER_IRQHandler
-                0x08008e64                DMA2_Channel3_IRQHandler
- *fill*         0x08008e66        0x2 
- .text.pinMode  0x08008e68       0xd4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
-                0x08008e68                pinMode
+                0x08008e9c        0x2 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(startup_stm32yyxx.S.o)
+                0x08008e9c                RTC_Alarm_IRQHandler
+                0x08008e9c                TIM8_TRG_COM_IRQHandler
+                0x08008e9c                DebugMon_Handler
+                0x08008e9c                HardFault_Handler
+                0x08008e9c                PVD_IRQHandler
+                0x08008e9c                SDIO_IRQHandler
+                0x08008e9c                PendSV_Handler
+                0x08008e9c                NMI_Handler
+                0x08008e9c                I2C2_EV_IRQHandler
+                0x08008e9c                UsageFault_Handler
+                0x08008e9c                ADC1_2_IRQHandler
+                0x08008e9c                SPI1_IRQHandler
+                0x08008e9c                TAMPER_IRQHandler
+                0x08008e9c                DMA2_Channel2_IRQHandler
+                0x08008e9c                DMA1_Channel4_IRQHandler
+                0x08008e9c                RTC_IRQHandler
+                0x08008e9c                DMA1_Channel7_IRQHandler
+                0x08008e9c                CAN1_RX1_IRQHandler
+                0x08008e9c                ADC3_IRQHandler
+                0x08008e9c                DMA2_Channel1_IRQHandler
+                0x08008e9c                I2C1_EV_IRQHandler
+                0x08008e9c                DMA1_Channel6_IRQHandler
+                0x08008e9c                RCC_IRQHandler
+                0x08008e9c                TIM1_TRG_COM_IRQHandler
+                0x08008e9c                DMA1_Channel1_IRQHandler
+                0x08008e9c                Default_Handler
+                0x08008e9c                SPI2_IRQHandler
+                0x08008e9c                MemManage_Handler
+                0x08008e9c                SVC_Handler
+                0x08008e9c                DMA1_Channel5_IRQHandler
+                0x08008e9c                DMA1_Channel3_IRQHandler
+                0x08008e9c                FSMC_IRQHandler
+                0x08008e9c                WWDG_IRQHandler
+                0x08008e9c                TIM1_BRK_IRQHandler
+                0x08008e9c                DMA2_Channel4_5_IRQHandler
+                0x08008e9c                I2C2_ER_IRQHandler
+                0x08008e9c                DMA1_Channel2_IRQHandler
+                0x08008e9c                TIM8_BRK_IRQHandler
+                0x08008e9c                CAN1_SCE_IRQHandler
+                0x08008e9c                FLASH_IRQHandler
+                0x08008e9c                BusFault_Handler
+                0x08008e9c                SPI3_IRQHandler
+                0x08008e9c                I2C1_ER_IRQHandler
+                0x08008e9c                DMA2_Channel3_IRQHandler
+ *fill*         0x08008e9e        0x2 
+ .text.pinMode  0x08008ea0       0xd4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
+                0x08008ea0                pinMode
  .text.digitalWrite
-                0x08008f3c       0x74 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
-                0x08008f3c                digitalWrite
+                0x08008f74       0x74 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
+                0x08008f74                digitalWrite
  .text.digitalRead
-                0x08008fb0       0x7c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
-                0x08008fb0                digitalRead
- .text.millis   0x0800902c        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_time.c.o)
-                0x0800902c                millis
- .text.delay    0x08009030       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_time.c.o)
-                0x08009030                delay
+                0x08008fe8       0x7c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_digital.c.o)
+                0x08008fe8                digitalRead
+ .text.millis   0x08009064        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_time.c.o)
+                0x08009064                millis
+ .text.delay    0x08009068       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(wiring_time.c.o)
+                0x08009068                delay
  .text._Z14serialEventRunv
-                0x0800904c       0x34 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WSerial.cpp.o)
-                0x0800904c                serialEventRun()
- .text.init     0x08009080        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(board.c.o)
-                0x08009080                init
- .text.__empty  0x08009084        0x2 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(hooks.c.o)
-                0x08009084                yield
+                0x08009084       0x34 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WSerial.cpp.o)
+                0x08009084                serialEventRun()
+ .text.init     0x080090b8        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(board.c.o)
+                0x080090b8                init
+ .text.__empty  0x080090bc        0x2 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(hooks.c.o)
+                0x080090bc                yield
  .text._ZN14HardwareSerial9availableEv
-                0x08009086       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009086                HardwareSerial::available()
+                0x080090be       0x10 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080090be                HardwareSerial::available()
  .text._ZN14HardwareSerial4peekEv
-                0x08009096       0x1a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009096                HardwareSerial::peek()
+                0x080090ce       0x1a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080090ce                HardwareSerial::peek()
  .text._ZN14HardwareSerial17availableForWriteEv
-                0x080090b0       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080090b0                HardwareSerial::availableForWrite()
+                0x080090e8       0x1c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080090e8                HardwareSerial::availableForWrite()
  .text._ZN14HardwareSerial5writeEh
-                0x080090cc       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080090cc                HardwareSerial::write(unsigned char)
+                0x08009104       0x18 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x08009104                HardwareSerial::write(unsigned char)
  .text._ZN14HardwareSerial16_tx_complete_irqEP8serial_s
-                0x080090e4       0x60 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080090e4                HardwareSerial::_tx_complete_irq(serial_s*)
+                0x0800911c       0x60 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800911c                HardwareSerial::_tx_complete_irq(serial_s*)
  .text._ZN14HardwareSerial5writeEPKhj
-                0x08009144       0xe4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009144                HardwareSerial::write(unsigned char const*, unsigned int)
+                0x0800917c       0xe4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800917c                HardwareSerial::write(unsigned char const*, unsigned int)
  .text._ZN14HardwareSerial4initE7PinNameS0_S0_S0_
-                0x08009228       0x32 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009228                HardwareSerial::init(PinName, PinName, PinName, PinName)
+                0x08009260       0x32 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x08009260                HardwareSerial::init(PinName, PinName, PinName, PinName)
  .text._ZN14HardwareSerial5flushEm
-                0x0800925a       0x36 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x0800925a                HardwareSerial::flush(unsigned long)
+                0x08009292       0x36 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x08009292                HardwareSerial::flush(unsigned long)
  .text._ZN14HardwareSerial5flushEv
-                0x08009290        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009290                HardwareSerial::flush()
- *fill*         0x08009296        0x2 
+                0x080092c8        0x6 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080092c8                HardwareSerial::flush()
+ *fill*         0x080092ce        0x2 
  .text._ZN14HardwareSerial5setRxEm
-                0x08009298       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009298                HardwareSerial::setRx(unsigned long)
+                0x080092d0       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080092d0                HardwareSerial::setRx(unsigned long)
  .text._ZN14HardwareSerial5setTxEm
-                0x080092e0       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080092e0                HardwareSerial::setTx(unsigned long)
+                0x08009318       0x48 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x08009318                HardwareSerial::setTx(unsigned long)
  .text._ZN14HardwareSerialC2EPv16HalfDuplexMode_t
-                0x08009328       0x90 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x08009328                HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
-                0x08009328                HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+                0x08009360       0x90 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x08009360                HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
+                0x08009360                HardwareSerial::HardwareSerial(void*, HalfDuplexMode_t)
  .text._ZN14HardwareSerial18enableHalfDuplexRxEv
-                0x080093b8       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080093b8                HardwareSerial::enableHalfDuplexRx()
+                0x080093f0       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x080093f0                HardwareSerial::enableHalfDuplexRx()
  .text._ZN14HardwareSerial4readEv
-                0x080093e4       0x2e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x080093e4                HardwareSerial::read()
- *fill*         0x08009412        0x2 
+                0x0800941c       0x2e .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800941c                HardwareSerial::read()
+ *fill*         0x0800944a        0x2 
  .text.startup._GLOBAL__sub_I_Serial2
-                0x08009414       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800944c       0x14 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
  .text._ZN6Stream9timedReadEv
-                0x08009428       0x2a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
-                0x08009428                Stream::timedRead()
+                0x08009460       0x2a .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
+                0x08009460                Stream::timedRead()
  .text._ZN6Stream9readBytesEPcj
-                0x08009452       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
-                0x08009452                Stream::readBytes(char*, unsigned int)
+                0x0800948a       0x22 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
+                0x0800948a                Stream::readBytes(char*, unsigned int)
  .text._ZN6Stream14readBytesUntilEcPcj
-                0x08009474       0x30 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
-                0x08009474                Stream::readBytesUntil(char, char*, unsigned int)
+                0x080094ac       0x30 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Stream.cpp.o)
+                0x080094ac                Stream::readBytesUntil(char, char*, unsigned int)
  .text.unlikely._ZSt25__throw_bad_function_callv
-                0x080094a4        0x6 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libstdc++_nano.a(functional.o)
-                0x080094a4                std::__throw_bad_function_call()
- *fill*         0x080094aa        0x2 
- .text.lroundf  0x080094ac       0x64 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_lround.o)
-                0x080094ac                lroundf
- .text.abort    0x08009510        0xe c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-abort.o)
-                0x08009510                abort
- .text.atof     0x0800951e        0x6 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-atof.o)
-                0x0800951e                atof
- .text.atol     0x08009524        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-atol.o)
-                0x08009524                atol
- .text.malloc   0x0800952c       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-malloc.o)
-                0x0800952c                malloc
- .text.free     0x0800953c       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-malloc.o)
-                0x0800953c                free
+                0x080094dc        0x6 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libstdc++_nano.a(functional.o)
+                0x080094dc                std::__throw_bad_function_call()
+ *fill*         0x080094e2        0x2 
+ .text.lroundf  0x080094e4       0x64 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a(libm_a-sf_lround.o)
+                0x080094e4                lroundf
+ .text.abort    0x08009548        0xe c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-abort.o)
+                0x08009548                abort
+ .text.atof     0x08009556        0x6 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-atof.o)
+                0x08009556                atof
+ .text.atol     0x0800955c        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-atol.o)
+                0x0800955c                atol
+ .text.malloc   0x08009564       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-malloc.o)
+                0x08009564                malloc
+ .text.free     0x08009574       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-malloc.o)
+                0x08009574                free
  .text.sbrk_aligned
-                0x0800954c       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mallocr.o)
+                0x08009584       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x08009590      0x100 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mallocr.o)
-                0x08009590                _malloc_r
+                0x080095c8      0x100 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mallocr.o)
+                0x080095c8                _malloc_r
  .text.__malloc_lock
-                0x08009690        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mlock.o)
-                0x08009690                __malloc_lock
+                0x080096c8        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mlock.o)
+                0x080096c8                __malloc_lock
  .text.__malloc_unlock
-                0x0800969c        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mlock.o)
-                0x0800969c                __malloc_unlock
- .text.realloc  0x080096a8       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-realloc.o)
-                0x080096a8                realloc
+                0x080096d4        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mlock.o)
+                0x080096d4                __malloc_unlock
+ .text.realloc  0x080096e0       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-realloc.o)
+                0x080096e0                realloc
  .text._realloc_r
-                0x080096b8       0x5c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-reallocr.o)
-                0x080096b8                _realloc_r
- .text.sulp     0x08009714       0x42 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
- *fill*         0x08009756        0x2 
+                0x080096f0       0x5c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-reallocr.o)
+                0x080096f0                _realloc_r
+ .text.sulp     0x0800974c       0x42 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+ *fill*         0x0800978e        0x2 
  .text._strtod_l
-                0x08009758      0xc00 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
-                0x08009758                _strtod_l
- .text.strtod   0x0800a358       0x18 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
-                0x0800a358                strtod
+                0x08009790      0xc00 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+                0x08009790                _strtod_l
+ .text.strtod   0x0800a390       0x18 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+                0x0800a390                strtod
  .text._strtol_l.constprop.0
-                0x0800a370       0xfc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtol.o)
- .text.strtol   0x0800a46c       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtol.o)
-                0x0800a46c                strtol
- .text.isspace  0x0800a480       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-isspace.o)
-                0x0800a480                isspace
- .text.std      0x0800a490       0x6c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a3a8       0xfc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtol.o)
+ .text.strtol   0x0800a4a4       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtol.o)
+                0x0800a4a4                strtol
+ .text.isspace  0x0800a4b8       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-isspace.o)
+                0x0800a4b8                isspace
+ .text.std      0x0800a4c8       0x6c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
  .text.stdio_exit_handler
-                0x0800a4fc       0x18 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a534       0x18 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
  .text.cleanup_stdio
-                0x0800a514       0x40 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a54c       0x40 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
  .text.global_stdio_init.part.0
-                0x0800a554       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a58c       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
  .text.__sfp_lock_acquire
-                0x0800a590        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
-                0x0800a590                __sfp_lock_acquire
+                0x0800a5c8        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a5c8                __sfp_lock_acquire
  .text.__sfp_lock_release
-                0x0800a59c        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
-                0x0800a59c                __sfp_lock_release
- .text.__sinit  0x0800a5a8       0x30 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
-                0x0800a5a8                __sinit
+                0x0800a5d4        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a5d4                __sfp_lock_release
+ .text.__sinit  0x0800a5e0       0x30 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-findfp.o)
+                0x0800a5e0                __sinit
  .text._fwalk_sglue
-                0x0800a5d8       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fwalk.o)
-                0x0800a5d8                _fwalk_sglue
- .text.__sread  0x0800a614       0x22 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
-                0x0800a614                __sread
+                0x0800a610       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fwalk.o)
+                0x0800a610                _fwalk_sglue
+ .text.__sread  0x0800a64c       0x22 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
+                0x0800a64c                __sread
  .text.__swrite
-                0x0800a636       0x38 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
-                0x0800a636                __swrite
- .text.__sseek  0x0800a66e       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
-                0x0800a66e                __sseek
+                0x0800a66e       0x38 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
+                0x0800a66e                __swrite
+ .text.__sseek  0x0800a6a6       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
+                0x0800a6a6                __sseek
  .text.__sclose
-                0x0800a692        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
-                0x0800a692                __sclose
- .text.memset   0x0800a69a       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
-                0x0800a69a                memset
- .text.strchr   0x0800a6aa       0x1a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strchr.o)
-                0x0800a6aa                strchr
- .text.strncmp  0x0800a6c4       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strncmp.o)
-                0x0800a6c4                strncmp
- .text.strstr   0x0800a6e8       0x2c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strstr.o)
-                0x0800a6e8                strstr
+                0x0800a6ca        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-stdio.o)
+                0x0800a6ca                __sclose
+ .text.memset   0x0800a6d2       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
+                0x0800a6d2                memset
+ .text.strchr   0x0800a6e2       0x1a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strchr.o)
+                0x0800a6e2                strchr
+ .text.strncmp  0x0800a6fc       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strncmp.o)
+                0x0800a6fc                strncmp
+ .text.strstr   0x0800a720       0x2c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strstr.o)
+                0x0800a720                strstr
  .text._raise_r
-                0x0800a714       0x50 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signal.o)
-                0x0800a714                _raise_r
- .text.raise    0x0800a764       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signal.o)
-                0x0800a764                raise
+                0x0800a74c       0x50 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signal.o)
+                0x0800a74c                _raise_r
+ .text.raise    0x0800a79c       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signal.o)
+                0x0800a79c                raise
  .text._close_r
-                0x0800a774       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o)
-                0x0800a774                _close_r
+                0x0800a7ac       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o)
+                0x0800a7ac                _close_r
  .text._lseek_r
-                0x0800a794       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o)
-                0x0800a794                _lseek_r
- .text._read_r  0x0800a7b8       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o)
-                0x0800a7b8                _read_r
- .text._kill_r  0x0800a7dc       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signalr.o)
-                0x0800a7dc                _kill_r
+                0x0800a7cc       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o)
+                0x0800a7cc                _lseek_r
+ .text._read_r  0x0800a7f0       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o)
+                0x0800a7f0                _read_r
+ .text._kill_r  0x0800a814       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signalr.o)
+                0x0800a814                _kill_r
  .text._getpid_r
-                0x0800a800        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signalr.o)
-                0x0800a800                _getpid_r
- .text._sbrk_r  0x0800a804       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-sbrkr.o)
-                0x0800a804                _sbrk_r
+                0x0800a838        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-signalr.o)
+                0x0800a838                _getpid_r
+ .text._sbrk_r  0x0800a83c       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-sbrkr.o)
+                0x0800a83c                _sbrk_r
  .text._write_r
-                0x0800a824       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o)
-                0x0800a824                _write_r
- .text.__errno  0x0800a848        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-errno.o)
-                0x0800a848                __errno
+                0x0800a85c       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o)
+                0x0800a85c                _write_r
+ .text.__errno  0x0800a880        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-errno.o)
+                0x0800a880                __errno
  .text.__libc_init_array
-                0x0800a854       0x48 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
-                0x0800a854                __libc_init_array
+                0x0800a88c       0x48 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
+                0x0800a88c                __libc_init_array
  .text.__retarget_lock_init_recursive
-                0x0800a89c        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
-                0x0800a89c                __retarget_lock_init_recursive
+                0x0800a8d4        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
+                0x0800a8d4                __retarget_lock_init_recursive
  .text.__retarget_lock_acquire_recursive
-                0x0800a89e        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
-                0x0800a89e                __retarget_lock_acquire_recursive
+                0x0800a8d6        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
+                0x0800a8d6                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x0800a8a0        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
-                0x0800a8a0                __retarget_lock_release_recursive
- .text.strcpy   0x0800a8a2       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strcpy.o)
-                0x0800a8a2                strcpy
- .text.memcpy   0x0800a8b2       0x1c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
-                0x0800a8b2                memcpy
- *fill*         0x0800a8ce        0x2 
- .text.nan      0x0800a8d0        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libm_a-s_nan.o)
-                0x0800a8d0                nan
- .text._free_r  0x0800a8dc       0x90 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-freer.o)
-                0x0800a8dc                _free_r
- .text.rshift   0x0800a96c       0xa2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
+                0x0800a8d8        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lock.o)
+                0x0800a8d8                __retarget_lock_release_recursive
+ .text.strcpy   0x0800a8da       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strcpy.o)
+                0x0800a8da                strcpy
+ .text.memcpy   0x0800a8ea       0x1c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
+                0x0800a8ea                memcpy
+ *fill*         0x0800a906        0x2 
+ .text.nan      0x0800a908        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libm_a-s_nan.o)
+                0x0800a908                nan
+ .text._free_r  0x0800a914       0x90 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-freer.o)
+                0x0800a914                _free_r
+ .text.rshift   0x0800a9a4       0xa2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
  .text.__hexdig_fun
-                0x0800aa0e       0x2a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
-                0x0800aa0e                __hexdig_fun
+                0x0800aa46       0x2a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
+                0x0800aa46                __hexdig_fun
  .text.__gethex
-                0x0800aa38      0x420 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
-                0x0800aa38                __gethex
- .text.L_shift  0x0800ae58       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
- .text.__match  0x0800ae7c       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
-                0x0800ae7c                __match
+                0x0800aa70      0x420 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
+                0x0800aa70                __gethex
+ .text.L_shift  0x0800ae90       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
+ .text.__match  0x0800aeb4       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
+                0x0800aeb4                __match
  .text.__hexnan
-                0x0800aea4      0x136 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
-                0x0800aea4                __hexnan
+                0x0800aedc      0x136 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-hexnan.o)
+                0x0800aedc                __hexnan
  .text.__ascii_mbtowc
-                0x0800afda       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mbtowc_r.o)
-                0x0800afda                __ascii_mbtowc
- *fill*         0x0800affe        0x2 
- .text._Balloc  0x0800b000       0x80 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b000                _Balloc
- .text._Bfree   0x0800b080       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b080                _Bfree
+                0x0800b012       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mbtowc_r.o)
+                0x0800b012                __ascii_mbtowc
+ *fill*         0x0800b036        0x2 
+ .text._Balloc  0x0800b038       0x80 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b038                _Balloc
+ .text._Bfree   0x0800b0b8       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b0b8                _Bfree
  .text.__multadd
-                0x0800b0c4       0x8c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b0c4                __multadd
- .text.__s2b    0x0800b150       0x94 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b150                __s2b
+                0x0800b0fc       0x8c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b0fc                __multadd
+ .text.__s2b    0x0800b188       0x94 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b188                __s2b
  .text.__hi0bits
-                0x0800b1e4       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b1e4                __hi0bits
+                0x0800b21c       0x44 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b21c                __hi0bits
  .text.__lo0bits
-                0x0800b228       0x5a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b228                __lo0bits
- *fill*         0x0800b282        0x2 
- .text.__i2b    0x0800b284       0x2c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b284                __i2b
+                0x0800b260       0x5a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b260                __lo0bits
+ *fill*         0x0800b2ba        0x2 
+ .text.__i2b    0x0800b2bc       0x2c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b2bc                __i2b
  .text.__multiply
-                0x0800b2b0      0x150 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b2b0                __multiply
+                0x0800b2e8      0x150 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b2e8                __multiply
  .text.__pow5mult
-                0x0800b400       0xb4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b400                __pow5mult
+                0x0800b438       0xb4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b438                __pow5mult
  .text.__lshift
-                0x0800b4b4       0xd8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b4b4                __lshift
- .text.__mcmp   0x0800b58c       0x36 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b58c                __mcmp
- *fill*         0x0800b5c2        0x2 
- .text.__mdiff  0x0800b5c4      0x128 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b5c4                __mdiff
- .text.__ulp    0x0800b6ec       0x40 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b6ec                __ulp
- .text.__b2d    0x0800b72c       0x90 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b72c                __b2d
- .text.__d2b    0x0800b7bc       0xb0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b7bc                __d2b
- .text.__ratio  0x0800b86c       0x60 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b86c                __ratio
+                0x0800b4ec       0xd8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b4ec                __lshift
+ .text.__mcmp   0x0800b5c4       0x36 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b5c4                __mcmp
+ *fill*         0x0800b5fa        0x2 
+ .text.__mdiff  0x0800b5fc      0x128 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b5fc                __mdiff
+ .text.__ulp    0x0800b724       0x40 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b724                __ulp
+ .text.__b2d    0x0800b764       0x90 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b764                __b2d
+ .text.__d2b    0x0800b7f4       0xb0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b7f4                __d2b
+ .text.__ratio  0x0800b8a4       0x60 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b8a4                __ratio
  .text.__copybits
-                0x0800b8cc       0x46 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b8cc                __copybits
+                0x0800b904       0x46 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b904                __copybits
  .text.__any_on
-                0x0800b912       0x42 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800b912                __any_on
+                0x0800b94a       0x42 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800b94a                __any_on
  .text._malloc_usable_size_r
-                0x0800b954       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-msizer.o)
-                0x0800b954                _malloc_usable_size_r
+                0x0800b98c       0x10 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-msizer.o)
+                0x0800b98c                _malloc_usable_size_r
  .text.__ascii_wctomb
-                0x0800b964       0x1a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wctomb_r.o)
-                0x0800b964                __ascii_wctomb
+                0x0800b99c       0x1a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wctomb_r.o)
+                0x0800b99c                __ascii_wctomb
  .text._printf_common
-                0x0800b97e       0xe4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800b97e                _printf_common
- *fill*         0x0800ba62        0x2 
+                0x0800b9b6       0xe4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800b9b6                _printf_common
+ *fill*         0x0800ba9a        0x2 
  .text._printf_i
-                0x0800ba64      0x258 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800ba64                _printf_i
+                0x0800ba9c      0x258 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800ba9c                _printf_i
  .text.__sflush_r
-                0x0800bcbc      0x100 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fflush.o)
-                0x0800bcbc                __sflush_r
+                0x0800bcf4      0x100 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fflush.o)
+                0x0800bcf4                __sflush_r
  .text._fflush_r
-                0x0800bdbc       0x50 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fflush.o)
-                0x0800bdbc                _fflush_r
- .text.memchr   0x0800be0c       0x1c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memchr-stub.o)
-                0x0800be0c                memchr
+                0x0800bdf4       0x50 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fflush.o)
+                0x0800bdf4                _fflush_r
+ .text.memchr   0x0800be44       0x1c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memchr-stub.o)
+                0x0800be44                memchr
  .text.__assert_func
-                0x0800be28       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-assert.o)
-                0x0800be28                __assert_func
+                0x0800be60       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-assert.o)
+                0x0800be60                __assert_func
  .text._calloc_r
-                0x0800be64       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-callocr.o)
-                0x0800be64                _calloc_r
- .text.fprintf  0x0800be8c       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fprintf.o)
-                0x0800be8c                fiprintf
-                0x0800be8c                fprintf
+                0x0800be9c       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-callocr.o)
+                0x0800be9c                _calloc_r
+ .text.fprintf  0x0800bec4       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fprintf.o)
+                0x0800bec4                fiprintf
+                0x0800bec4                fprintf
  .text.__sfputc_r
-                0x0800beb0       0x2a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800bee8       0x2a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
  .text.__sfputs_r
-                0x0800beda       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800beda                __sfputs_r
- *fill*         0x0800befe        0x2 
+                0x0800bf12       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800bf12                __sfputs_r
+ *fill*         0x0800bf36        0x2 
  .text._vfprintf_r
-                0x0800bf00      0x230 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800bf00                _vfprintf_r
-                0x0800bf00                _vfiprintf_r
+                0x0800bf38      0x230 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800bf38                _vfprintf_r
+                0x0800bf38                _vfiprintf_r
  .text.__swbuf_r
-                0x0800c130       0x7c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wbuf.o)
-                0x0800c130                __swbuf_r
+                0x0800c168       0x7c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wbuf.o)
+                0x0800c168                __swbuf_r
  .text.__swsetup_r
-                0x0800c1ac       0xac c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wsetup.o)
-                0x0800c1ac                __swsetup_r
+                0x0800c1e4       0xac c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-wsetup.o)
+                0x0800c1e4                __swsetup_r
  .text.__swhatbuf_r
-                0x0800c258       0x4a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-makebuf.o)
-                0x0800c258                __swhatbuf_r
+                0x0800c290       0x4a c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-makebuf.o)
+                0x0800c290                __swhatbuf_r
  .text.__smakebuf_r
-                0x0800c2a2       0x78 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-makebuf.o)
-                0x0800c2a2                __smakebuf_r
- *fill*         0x0800c31a        0x2 
+                0x0800c2da       0x78 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-makebuf.o)
+                0x0800c2da                __smakebuf_r
+ *fill*         0x0800c352        0x2 
  .text._fstat_r
-                0x0800c31c       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fstatr.o)
-                0x0800c31c                _fstat_r
+                0x0800c354       0x24 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-fstatr.o)
+                0x0800c354                _fstat_r
  .text._isatty_r
-                0x0800c340       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-isattyr.o)
-                0x0800c340                _isatty_r
+                0x0800c378       0x20 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-isattyr.o)
+                0x0800c378                _isatty_r
  .text.__fixdfdi
-                0x0800c360       0x30 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp\libgcc.a(_fixdfdi.o)
-                0x0800c360                __fixdfdi
-                0x0800c360                __aeabi_d2lz
+                0x0800c398       0x30 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp\libgcc.a(_fixdfdi.o)
+                0x0800c398                __fixdfdi
+                0x0800c398                __aeabi_d2lz
  .text.__fixunsdfdi
-                0x0800c390       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp\libgcc.a(_fixunsdfdi.o)
-                0x0800c390                __fixunsdfdi
-                0x0800c390                __aeabi_d2ulz
+                0x0800c3c8       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp\libgcc.a(_fixunsdfdi.o)
+                0x0800c3c8                __fixunsdfdi
+                0x0800c3c8                __aeabi_d2ulz
  *(.glue_7)
- .glue_7        0x0800c3cc        0x0 linker stubs
+ .glue_7        0x0800c404        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x0800c3cc        0x0 linker stubs
+ .glue_7t       0x0800c404        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x0800c3cc        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
+ .eh_frame      0x0800c404        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
  *(.init)
- .init          0x0800c3cc        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crti.o
-                0x0800c3cc                _init
- .init          0x0800c3d0        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtn.o
+ .init          0x0800c404        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crti.o
+                0x0800c404                _init
+ .init          0x0800c408        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtn.o
  *(.fini)
- .fini          0x0800c3d8        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crti.o
-                0x0800c3d8                _fini
- .fini          0x0800c3dc        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtn.o
-                0x0800c3e4                        . = ALIGN (0x4)
-                0x0800c3e4                        _etext = .
+ .fini          0x0800c410        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crti.o
+                0x0800c410                _fini
+ .fini          0x0800c414        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtn.o
+                0x0800c41c                        . = ALIGN (0x4)
+                0x0800c41c                        _etext = .
 
-.vfp11_veneer   0x0800c3e4        0x0
- .vfp11_veneer  0x0800c3e4        0x0 linker stubs
+.vfp11_veneer   0x0800c41c        0x0
+ .vfp11_veneer  0x0800c41c        0x0 linker stubs
 
-.v4_bx          0x0800c3e4        0x0
- .v4_bx         0x0800c3e4        0x0 linker stubs
+.v4_bx          0x0800c41c        0x0
+ .v4_bx         0x0800c41c        0x0 linker stubs
 
-.iplt           0x0800c3e4        0x0
- .iplt          0x0800c3e4        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
+.iplt           0x0800c41c        0x0
+ .iplt          0x0800c41c        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.rodata         0x0800c3e8      0xe68
-                0x0800c3e8                        . = ALIGN (0x4)
+.rodata         0x0800c420      0xe68
+                0x0800c420                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata._ZTV9USBSerial
-                0x0800c3e8       0x2c .pio/build/genericSTM32F103VE/USBDevice/src/USBSerial.cpp.o
-                0x0800c3e8                vtable for USBSerial
+                0x0800c420       0x2c .pio/build/genericSTM32F103VE/USBDevice/src/USBSerial.cpp.o
+                0x0800c420                vtable for USBSerial
  .rodata.USBD_ManufacturerStrDescriptor.str1.1
-                0x0800c414       0x13 .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
+                0x0800c44c       0x13 .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
  .rodata.USBD_Class_ProductStrDescriptor.str1.1
-                0x0800c427       0x40 .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
+                0x0800c45f       0x40 .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
  .rodata.USBD_Class_ConfigStrDescriptor.str1.1
-                0x0800c467       0x1c .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
+                0x0800c49f       0x1c .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
  .rodata.USBD_Class_InterfaceStrDescriptor.str1.1
-                0x0800c483       0x1f .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
- *fill*         0x0800c4a2        0x2 
+                0x0800c4bb       0x1f .pio/build/genericSTM32F103VE/USBDevice/src/usbd_desc.c.o
+ *fill*         0x0800c4da        0x2 
  .rodata.ep_def
-                0x0800c4a4       0x3c .pio/build/genericSTM32F103VE/USBDevice/src/usbd_ep_conf.c.o
-                0x0800c4a4                ep_def
+                0x0800c4dc       0x3c .pio/build/genericSTM32F103VE/USBDevice/src/usbd_ep_conf.c.o
+                0x0800c4dc                ep_def
  .rodata.PinMap_USB
-                0x0800c4e0       0x24 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c4e0                PinMap_USB
+                0x0800c518       0x24 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c518                PinMap_USB
  .rodata.PinMap_UART_CTS
-                0x0800c504       0x54 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c504                PinMap_UART_CTS
+                0x0800c53c       0x54 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c53c                PinMap_UART_CTS
  .rodata.PinMap_UART_RTS
-                0x0800c558       0x54 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c558                PinMap_UART_RTS
+                0x0800c590       0x54 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c590                PinMap_UART_RTS
  .rodata.PinMap_UART_RX
-                0x0800c5ac       0x78 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c5ac                PinMap_UART_RX
+                0x0800c5e4       0x78 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c5e4                PinMap_UART_RX
  .rodata.PinMap_UART_TX
-                0x0800c624       0x78 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c624                PinMap_UART_TX
+                0x0800c65c       0x78 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c65c                PinMap_UART_TX
  .rodata.PinMap_TIM
-                0x0800c69c      0x33c .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c69c                PinMap_TIM
+                0x0800c6d4      0x33c .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800c6d4                PinMap_TIM
  .rodata.PinMap_DAC
-                0x0800c9d8       0x24 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
-                0x0800c9d8                PinMap_DAC
+                0x0800ca10       0x24 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/PeripheralPins.c.o
+                0x0800ca10                PinMap_DAC
  .rodata.analogInputPin
-                0x0800c9fc       0x40 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/variant_generic.cpp.o
-                0x0800c9fc                analogInputPin
+                0x0800ca34       0x40 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/variant_generic.cpp.o
+                0x0800ca34                analogInputPin
  .rodata.digitalPin
-                0x0800ca3c      0x140 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/variant_generic.cpp.o
-                0x0800ca3c                digitalPin
+                0x0800ca74      0x140 .pio/build/genericSTM32F103VE/FrameworkArduinoVariant/variant_generic.cpp.o
+                0x0800ca74                digitalPin
  .rodata.aPredivFactorTable.0
-                0x0800cb7c        0x2 .pio/build/genericSTM32F103VE/SrcWrapper/src/HAL/stm32yyxx_hal_rcc.c.o
+                0x0800cbb4        0x2 .pio/build/genericSTM32F103VE/SrcWrapper/src/HAL/stm32yyxx_hal_rcc.c.o
  .rodata.aPLLMULFactorTable.1
-                0x0800cb7e       0x10 .pio/build/genericSTM32F103VE/SrcWrapper/src/HAL/stm32yyxx_hal_rcc.c.o
+                0x0800cbb6       0x10 .pio/build/genericSTM32F103VE/SrcWrapper/src/HAL/stm32yyxx_hal_rcc.c.o
  .rodata.CSWTCH.75
-                0x0800cb8e        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
+                0x0800cbc6        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
  .rodata.CSWTCH.73
-                0x0800cb92        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
+                0x0800cbca        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
  .rodata.CSWTCH.71
-                0x0800cb96        0x6 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
+                0x0800cbce        0x6 .pio/build/genericSTM32F103VE/SrcWrapper/src/HardwareTimer.cpp.o
  .rodata.pin_map_ll
-                0x0800cb9c       0x40 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/pinmap.c.o
-                0x0800cb9c                pin_map_ll
+                0x0800cbd4       0x40 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/pinmap.c.o
+                0x0800cbd4                pin_map_ll
  .rodata.APBPrescTable
-                0x0800cbdc        0x8 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/system_stm32yyxx.c.o
-                0x0800cbdc                APBPrescTable
+                0x0800cc14        0x8 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/system_stm32yyxx.c.o
+                0x0800cc14                APBPrescTable
  .rodata.AHBPrescTable
-                0x0800cbe4       0x10 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/system_stm32yyxx.c.o
-                0x0800cbe4                AHBPrescTable
+                0x0800cc1c       0x10 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/system_stm32yyxx.c.o
+                0x0800cc1c                AHBPrescTable
  .rodata._Z13emergencyStopv.str1.1
-                0x0800cbf4       0x14 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cc2c       0x14 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._Z16moveAllJointsDegPKff.str1.1
-                0x0800cc08       0x1e .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cc40       0x1e .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._Z13beginHomeStepi.str1.1
-                0x0800cc26       0x17 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cc5e       0x17 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._Z11startHomingf.str1.1
-                0x0800cc3d       0x12 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cc75       0x12 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._Z12updateHomingv.str1.1
-                0x0800cc4f       0x1e .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cc87       0x1e .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._Z12reportStatusv.str1.1
-                0x0800cc6d       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800cca5       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
                                  0x1d (size before relaxing)
  .rodata._Z10handleLine6String.part.0.str1.1
-                0x0800cc88      0x145 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ccc0      0x145 .pio/build/genericSTM32F103VE/src/main.cpp.o
                                 0x150 (size before relaxing)
  .rodata._Z10handleLine6String.str1.1
-                0x0800cdcd        0x2 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce05        0x2 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata.setup.str1.1
-                0x0800cdcf       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce07       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._GLOBAL__sub_I_hseClockOk.str1.1
-                0x0800cdea       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce22       0x1b .pio/build/genericSTM32F103VE/src/main.cpp.o
                                   0x1 (size before relaxing)
  .rodata._ZL10LIMIT_PINS
-                0x0800cdea        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce22        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._ZL8DIR_PINS
-                0x0800cdf0        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce28        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._ZL9STEP_PINS
-                0x0800cdf6        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce2e        0x6 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._ZL13JOINT_MAX_DEG
-                0x0800cdfc       0x18 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce34       0x18 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._ZL13JOINT_MIN_DEG
-                0x0800ce14       0x18 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800ce4c       0x18 .pio/build/genericSTM32F103VE/src/main.cpp.o
  .rodata._ZN5Print7printlnEv.str1.1
-                0x0800ce2c        0x3 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x0800ce64        0x3 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
  .rodata._ZN5Print10printFloatIfEEjT_h.str1.1
-                0x0800ce2f        0xc .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
+                0x0800ce67        0xc .pio/build/genericSTM32F103VE/libFrameworkArduino.a(Print.cpp.o)
  .rodata._ZNK6String9substringEjj.str1.1
-                0x0800ce3b        0x1 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
- *fill*         0x0800ce3b        0x1 
+                0x0800ce73        0x1 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(WString.cpp.o)
+ *fill*         0x0800ce73        0x1 
  .rodata._ZTV14HardwareSerial
-                0x0800ce3c       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x0800ce3c                vtable for HardwareSerial
+                0x0800ce74       0x2c .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800ce74                vtable for HardwareSerial
  .rodata._strtod_l.str1.1
-                0x0800ce68        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+                0x0800cea0        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
                                   0xf (size before relaxing)
  .rodata.fpinan.0
-                0x0800ce70       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
- .rodata.fpi.1  0x0800ce84       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+                0x0800cea8       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+ .rodata.fpi.1  0x0800cebc       0x14 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
  .rodata.tinytens
-                0x0800ce98       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
+                0x0800ced0       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strtod.o)
  .rodata._ctype_
-                0x0800cec0      0x101 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-ctype_.o)
-                0x0800cec0                _ctype_
+                0x0800cef8      0x101 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-ctype_.o)
+                0x0800cef8                _ctype_
  .rodata._setlocale_r.str1.1
-                0x0800cfc1        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-locale.o)
+                0x0800cff9        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-locale.o)
                                   0x9 (size before relaxing)
  .rodata.str1.1
-                0x0800cfc9        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-locale.o)
+                0x0800d001        0x2 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-locale.o)
  .rodata.__gethex.str1.1
-                0x0800cfc9       0x8e c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
+                0x0800d001       0x8e c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-gdtoa-gethex.o)
                                  0x90 (size before relaxing)
  .rodata._Balloc.str1.1
-                0x0800d057       0x8d c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800d08f       0x8d c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
  .rodata.__multadd.str1.1
-                0x0800d0e4       0x11 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
- .rodata.p05.0  0x0800d0e4        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800d11c       0x11 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+ .rodata.p05.0  0x0800d11c        0xc c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
  .rodata.__mprec_bigtens
-                0x0800d0f0       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800d0f0                __mprec_bigtens
+                0x0800d128       0x28 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800d128                __mprec_bigtens
  .rodata.__mprec_tens
-                0x0800d118       0xc8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
-                0x0800d118                __mprec_tens
+                0x0800d150       0xc8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-mprec.o)
+                0x0800d150                __mprec_tens
  .rodata._printf_i.str1.1
-                0x0800d1e0       0x22 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800d218       0x22 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf_i.o)
  .rodata.__assert_func.str1.1
-                0x0800d202       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-assert.o)
+                0x0800d23a       0x3c c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-assert.o)
                                  0x3d (size before relaxing)
  .rodata._vfprintf_r.str1.1
-                0x0800d23e       0x11 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
-                0x0800d250                        . = ALIGN (0x4)
- *fill*         0x0800d24f        0x1 
+                0x0800d276       0x11 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-nano-vfprintf.o)
+                0x0800d288                        . = ALIGN (0x4)
+ *fill*         0x0800d287        0x1 
 
-.ARM.extab      0x0800d250        0x0
-                0x0800d250                        . = ALIGN (0x4)
+.ARM.extab      0x0800d288        0x0
+                0x0800d288                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800d250                        . = ALIGN (0x4)
+                0x0800d288                        . = ALIGN (0x4)
 
-.ARM            0x0800d250        0x8
-                0x0800d250                        . = ALIGN (0x4)
-                0x0800d250                        __exidx_start = .
+.ARM            0x0800d288        0x8
+                0x0800d288                        . = ALIGN (0x4)
+                0x0800d288                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x0800d250        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strcmp.o)
- .ARM.exidx     0x0800d258        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strlen.o)
+ .ARM.exidx     0x0800d288        0x8 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strcmp.o)
+ .ARM.exidx     0x0800d290        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-strlen.o)
                                   0x8 (size before relaxing)
-                0x0800d258                        __exidx_end = .
-                0x0800d258                        . = ALIGN (0x4)
+                0x0800d290                        __exidx_end = .
+                0x0800d290                        . = ALIGN (0x4)
 
-.preinit_array  0x0800d258        0x0
-                0x0800d258                        . = ALIGN (0x4)
-                0x0800d258                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0800d290        0x0
+                0x0800d290                        . = ALIGN (0x4)
+                0x0800d290                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0800d258                        PROVIDE (__preinit_array_end = .)
-                0x0800d258                        . = ALIGN (0x4)
+                0x0800d290                        PROVIDE (__preinit_array_end = .)
+                0x0800d290                        . = ALIGN (0x4)
 
-.init_array     0x0800d258       0x18
-                0x0800d258                        . = ALIGN (0x4)
-                0x0800d258                        PROVIDE (__init_array_start = .)
+.init_array     0x0800d290       0x18
+                0x0800d290                        . = ALIGN (0x4)
+                0x0800d290                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  .init_array.00101
-                0x0800d258        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
+                0x0800d290        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(main.cpp.o)
  *(.init_array*)
- .init_array    0x0800d25c        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
- .init_array    0x0800d260        0x4 .pio/build/genericSTM32F103VE/USBDevice/src/USBSerial.cpp.o
- .init_array    0x0800d264        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/interrupt.cpp.o
- .init_array    0x0800d268        0x4 .pio/build/genericSTM32F103VE/src/main.cpp.o
- .init_array    0x0800d26c        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
-                0x0800d270                        PROVIDE (__init_array_end = .)
-                0x0800d270                        . = ALIGN (0x4)
+ .init_array    0x0800d294        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
+ .init_array    0x0800d298        0x4 .pio/build/genericSTM32F103VE/USBDevice/src/USBSerial.cpp.o
+ .init_array    0x0800d29c        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/interrupt.cpp.o
+ .init_array    0x0800d2a0        0x4 .pio/build/genericSTM32F103VE/src/main.cpp.o
+ .init_array    0x0800d2a4        0x4 .pio/build/genericSTM32F103VE/libFrameworkArduino.a(HardwareSerial.cpp.o)
+                0x0800d2a8                        PROVIDE (__init_array_end = .)
+                0x0800d2a8                        . = ALIGN (0x4)
 
-.fini_array     0x0800d270        0xc
-                0x0800d270                        . = ALIGN (0x4)
-                0x0800d270                        PROVIDE (__fini_array_start = .)
+.fini_array     0x0800d2a8        0xc
+                0x0800d2a8                        . = ALIGN (0x4)
+                0x0800d2a8                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800d270        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
- .fini_array    0x0800d274        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/interrupt.cpp.o
- .fini_array    0x0800d278        0x4 .pio/build/genericSTM32F103VE/src/main.cpp.o
-                0x0800d27c                        PROVIDE (__fini_array_end = .)
-                0x0800d27c                        . = ALIGN (0x4)
-                0x0800d27c                        _sidata = LOADADDR (.data)
+ .fini_array    0x0800d2a8        0x4 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
+ .fini_array    0x0800d2ac        0x4 .pio/build/genericSTM32F103VE/SrcWrapper/src/stm32/interrupt.cpp.o
+ .fini_array    0x0800d2b0        0x4 .pio/build/genericSTM32F103VE/src/main.cpp.o
+                0x0800d2b4                        PROVIDE (__fini_array_end = .)
+                0x0800d2b4                        . = ALIGN (0x4)
+                0x0800d2b4                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x0800d27c        0x0
- .rel.iplt      0x0800d27c        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
+.rel.dyn        0x0800d2b4        0x0
+ .rel.iplt      0x0800d2b4        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.data           0x20000000      0x46c load address 0x0800d27c
+.data           0x20000000      0x46c load address 0x0800d2b4
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -6062,11 +6065,11 @@ Linker script and memory map
                 0x2000046c                        . = ALIGN (0x4)
                 0x2000046c                        _edata = .
 
-.igot.plt       0x2000046c        0x0 load address 0x0800d6e8
+.igot.plt       0x2000046c        0x0 load address 0x0800d720
  .igot.plt      0x2000046c        0x0 c:/users/khoaanh/.platformio/packages/toolchain-gccarmnoneeabi/bin/../lib/gcc/arm-none-eabi/12.3.1/thumb/v7-m/nofp/crtbegin.o
                 0x2000046c                        . = ALIGN (0x4)
 
-.bss            0x2000046c     0x1008 load address 0x0800d6e8
+.bss            0x2000046c     0x1008 load address 0x0800d720
                 0x2000046c                        _sbss = .
                 0x2000046c                        __bss_start__ = _sbss
  *(.bss)

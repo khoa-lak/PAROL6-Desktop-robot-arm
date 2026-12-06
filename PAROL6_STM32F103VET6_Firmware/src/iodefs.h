@@ -74,8 +74,8 @@ static const float STEPS_PER_DEG[6] = {
 // Set true for any axis whose physical positive direction is reversed
 static const bool DIR_INVERT[6] = {false, false, false, false, false, false};
 
-// Software joint limits (deg) matching PAROL6 Studio defaults
-static const float JOINT_MIN_DEG[6] = {-170.0f, -100.0f, -150.0f, -180.0f, -105.0f, -360.0f};
-static const float JOINT_MAX_DEG[6] = { 170.0f,   90.0f,  130.0f,  180.0f,  105.0f,  360.0f};
+// Software joint limits (deg) from Home 0: J1 [-300..0], J2 [0..130], J3 [-200..0], J4 [-180..180], J5 [-300..0], J6 [-180..180]
+static const float JOINT_MIN_DEG[6] = {-300.0f,   0.0f, -200.0f, -180.0f, -300.0f, -180.0f};
+static const float JOINT_MAX_DEG[6] = {   0.0f, 130.0f,    0.0f,  180.0f,    0.0f,  180.0f};
 
 #endif // IODEFS_F103_H
